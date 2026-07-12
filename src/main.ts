@@ -7,7 +7,6 @@ import cookieParser from 'cookie-parser';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // Enable cookie parsing
   app.use(cookieParser());
 
   app.useGlobalPipes(
@@ -18,11 +17,8 @@ async function bootstrap() {
   );
 
   app.enableCors({
-    origin: [
-      'http://localhost:3000',
-      process.env.FRONTEND_URL || 'http://localhost:3000',
-    ],
-    credentials: true, // Required for cookies to work cross-origin
+    origin: true,
+    credentials: true,
   });
 
   const config = new DocumentBuilder()
